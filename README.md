@@ -1,60 +1,75 @@
-# dsh-expenses-analytics — «Расходы и аналитика» для DeepSeek Harness
+# dsh-expenses-analytics
 
-Плагин ставится из npm как `dsh-expenses-analytics`; внутри DSH он остаётся с id `dsh-expenses` (пункт меню, маршруты `/dsh-expenses/api`, папка данных `~/.dsh/storages/dsh-expenses/`).
+Cost, token and tool-call analytics for [DeepSeek Harness](https://github.com/deepseek-ai/dsh) sessions — computed from local session logs, without a single model call or a single token spent.
 
-Плагин для DSH: считает расходы, токены и вызовы инструментов по всем вашим сессиям — прямо из локальных журналов, без обращения к модели и без единого потраченного токена.
+Installs from npm as `dsh-expenses-analytics`; inside DSH the plugin keeps the id `dsh-expenses` (sidebar entry, `/dsh-expenses/api` routes, data in `~/.dsh/storages/dsh-expenses/`).
 
-DSH plugin that turns the local session logs into a cost and usage workspace: per-session and per-folder breakdown, subagent roll-up, subscription math, multi-currency pricing and a request journal. It never calls a model.
+![Costs](https://raw.githubusercontent.com/maratizna/dsh-expenses/main/shots/folded-sessions.png)
 
-![Расходы и аналитика](shots/folded-sessions.png)
+## What it does
 
-## Что внутри
+**Costs** — a table of every session: input, output, requests, tool calls, created/last-activity dates and cost. Columns sort (including by name and by folder), and the «created / activity» pair sorts too. A chat assembled from several sessions is one row, subagents are nested rows: collapsed rows give the sum with subagents, expanded rows show their own numbers. The «All chats / By folder» mode groups sessions by working directory with a per-folder total.
 
-**Расходы** — таблица по сессиям: вход, выход, запросы, инструменты, дата и стоимость. Колонки сортируются (в том числе по имени и по папке), пары «создана / активность» — тоже. Чат, собранный из нескольких сессий, показывается одной строкой, субагенты — вложенными строками: в свёрнутом виде строка отдаёт сумму с субагентами, в развёрнутом — свои числа. Режим «Все чаты / По папкам» группирует сессии по рабочему каталогу с суммой на папку.
+**Statistics** — average, maximum and minimum request cost, a 365-day heat map, models with their spend share, day/week/month breakdowns. Clicking a bar filters history to that interval; the peak bar additionally shows its amount.
 
-**Статистика** — средняя, максимальная и минимальная стоимость запроса, тепловая карта за год, модели с долей расхода, разрезы день/неделя/месяц. Клик по столбцу фильтрует историю по этому интервалу; для пикового столбца показывается сумма.
+**Accounts** — wallets and subscriptions: top-ups, price per million tokens, monthly per-model quota. For a subscription it computes «how much you paid and how many tokens that buys at list price», so the table shows the real cost next to the list price.
 
-**Аккаунты** — кошельки и подписки: пополнения, тариф за миллион токенов, квота по моделям на месяц. Для подписки считается «сколько вы заплатили и сколько токенов получили по прайсу», поэтому в таблице рядом с ценой по прайсу видна реальная стоимость подписки.
+**Settings** — currencies ₽ / $ / ¥ (the CBR rate is pulled automatically), a pinned purchase rate, per-model tariffs with peak and night windows, budgets and warnings, the request journal.
 
-**Настройки** — валюты ₽ / $ / ¥ (курс ЦБ подтягивается сам), закреплённый курс покупки, тарифы моделей с пиковыми и ночными окнами, бюджеты и предупреждения, журнал запросов.
+**Economy mode** — warnings about budget, prefix-cache misses, zero-hit streaks and idle cache, plus a prompt generator for fixing provider output limits. It only warns: it never blocks a request and never rewrites one.
 
-**Экономный режим** — предупреждения о бюджете, промахах кеша префикса, сериях нулевых попаданий и простое кеша, генератор промта для правки лимитов у провайдера. Режим только предупреждает: он не блокирует запросы и не меняет их.
+**Composer receipt** — the current session's estimated cost right under the input box.
 
-**Квитанция в композере** — оценка стоимости текущей сессии прямо в строке под полем ввода.
+![Statistics](https://raw.githubusercontent.com/maratizna/dsh-expenses/main/shots/stats.png)
+![Settings](https://raw.githubusercontent.com/maratizna/dsh-expenses/main/shots/settings.png)
 
-## Установка
+## Install
 
 ```sh
 dsh plugin add dsh-expenses-analytics
 ```
 
-Или из локальной папки при разработке:
+From a local checkout while developing:
 
 ```sh
 dsh plugin --profile desktop add /path/to/dsh-expenses
 ```
 
-Плагин объявляет `dsh.bundle` (`cordis.patch.yml`) и ставит один пункт в левое меню.
+The package declares `dsh.bundle` (`cordis.patch.yml`) and adds one sidebar entry.
 
-## Приватность
+## Privacy
 
-- Читает журналы сессий DSH и файлы самого плагина в `~/.dsh/storages/dsh-expenses/`.
-- Пишет только туда же: тариф, кеш сводок, настройки, `requests.log`, `PROMPT.md`.
-- В сеть ходит за справочными данными: курс ЦБ, страница цен DeepSeek, каталог `models.dev`, тарифы Apimira. Ничего из переписки не отправляется.
-- Не вызывает модель, не тратит токены, не собирает телеметрию.
+- Reads DSH session logs and the plugin's own files in `~/.dsh/storages/dsh-expenses/`.
+- Writes only there: tariffs, summary cache, settings, `requests.log`, `PROMPT.md`.
+- Network is used for reference data only: the CBR rate, the DeepSeek price page, the `models.dev` catalog, Apimira tariffs. No conversation content is ever sent.
+- No model calls, no token spend, no telemetry.
 
-## Честные ограничения
+## Honest limits
 
-- Цифры — оценка по прайсу, а не счёт провайдера.
-- Цены и квоты подписок — снимок на дату, они устаревают: их можно править руками.
-- Лимиты вывода для `extract` и `code` — подписи, а не enforcement: правку конфигурации провайдера плагин показывает диффом, применить её можно только вручную.
-- Экономный режим предупреждает, но не блокирует запросы.
+- Every figure is an estimate from list prices, not a provider invoice.
+- Subscription prices and quotas are a snapshot and go stale; both are editable by hand.
+- Output limits for `extract` and `code` are labels, not enforcement: the provider config change is shown as a diff and must be applied by hand.
+- The economy mode warns; it does not block requests.
 
-## Обратная связь
+## Feedback
 
-- Ошибка или идея: [Issues](https://github.com/maratizna/dsh-expenses/issues) — шаблоны подскажут, что приложить.
-- Почта: maratizna@gmail.com.
+- Bug or idea: [Issues](https://github.com/maratizna/dsh-expenses/issues) — the templates ask for what is needed.
+- Mail: maratizna@gmail.com.
 
-## Лицензия
+## License
 
 MIT.
+
+---
+
+## По-русски
+
+Плагин для DSH: считает расходы, токены и вызовы инструментов по всем сессиям — из локальных журналов, без обращения к модели и без единого потраченного токена.
+
+- **Расходы** — таблица по сессиям (вход, выход, запросы, инструменты, даты, стоимость), сортировка по колонкам, режим «Все чаты / По папкам», слияние чатов и вложенные субагенты.
+- **Статистика** — средняя, максимальная и минимальная стоимость запроса, тепловая карта за год, модели с долей расхода, разрезы день/неделя/месяц.
+- **Аккаунты** — кошельки и подписки, квоты по моделям; рядом с ценой по прайсу видна реальная стоимость подписки.
+- **Настройки** — валюты ₽ / $ / ¥, закреплённый курс, тарифы с пиковыми окнами, бюджеты и предупреждения, журнал запросов, экономный режим (только предупреждает).
+- **Квитанция** — оценка стоимости текущей сессии под полем ввода.
+
+Ставится как `dsh plugin add dsh-expenses-analytics`. Цифры — оценка по прайсу, а не счёт провайдера. Ошибки и идеи — в [Issues](https://github.com/maratizna/dsh-expenses/issues).
