@@ -113,3 +113,14 @@ description:
 - [ ] В Discover (`plugin_market` / dshmarket) поиск по имени находит карточку с иконкой, описанием и версией.
 - [ ] Ссылки «Обратная связь» и почта открываются из плагина.
 - [ ] README на GitHub показывает скриншоты (абсолютные raw-URL), а не битые пути.
+
+## Статус на 10.12.2026
+
+- Репозиторий создан и запушен: https://github.com/maratizna/dsh-expenses — public, ветка `main`, описание про стоимость/токены/инструменты. Топики: `analytics`, `cost-tracking`, `deepseek-harness`, `dsh`, `dsh-plugin`, `llm-usage`.
+- Коммиты: `c1b079b` — версия 0.9.0; `007bf07` — README английским первым, иконка, чистка `shots/`.
+- README: английский сверху, блок «По-русски» ниже; картинки — raw-URL (`shots/folded-sessions.png`, `stats.png`, `settings.png`), все три отдают 200.
+- Иконка: `assets/icon-180.png` — 180×180, плитка `#151a21`, белая иконка; растровая, лежит на GitHub, прописана в `docs/maratizna__dsh-expenses.yml`.
+- PR в каталог: https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/22118 — один файл `data/plugins/maratizna__dsh-expenses.yml` (+7 строк), CI идёт.
+- npm: имя `dsh-expenses-analytics` свободно (registry отдаёт 404), но вход не выполнен — токена нет ни в одном npmrc. Нужен `npm login`, после него `npm publish --access public` из папки плагина.
+- Репозиторий создан 10.12.2026, а CI каталога проверяет возраст (не меньше суток): PR может покраснеть по этому пункту — перезапуск проверки после 11.12.2026.
+
