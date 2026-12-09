@@ -1,0 +1,36 @@
+name: Идея / Feature request
+description: Чего не хватает в «Расходах и аналитике».
+title: '[idea]: '
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую задачу решаем
+      description: Опишите ситуацию, а не готовое решение — так проще найти общий вариант.
+      placeholder: Не понимаю, какая модель тратит больше всех в конкретной папке.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Как это могло бы выглядеть
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Где это место
+      options:
+        - Таблица расходов
+        - Статистика
+        - Аккаунты и подписки
+        - Настройки и лимиты
+        - Композер
+        - Новое место
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        Если идея про деньги, уточните валюту и версию прайса, на которую ориентируетесь.

@@ -1,0 +1,54 @@
+{
+  "name": "dsh-expenses-analytics",
+  "version": "0.9.0",
+  "type": "module",
+  "description": "Cost, token and tool-call analytics for every DeepSeek Harness session: per-folder and per-session breakdown, subagent roll-up, multi-currency pricing and a local request journal.",
+  "main": "lib/index.js",
+  "icon": "icon.svg",
+  "license": "MIT",
+  "author": "dsh-expenses contributors <maratizna@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maratizna/dsh-expenses.git"
+  },
+  "homepage": "https://github.com/maratizna/dsh-expenses#readme",
+  "bugs": {
+    "url": "https://github.com/maratizna/dsh-expenses/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "usage",
+    "cost",
+    "tokens",
+    "expenses",
+    "analytics"
+  ],
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "locale/*.json",
+    "icon.svg",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

@@ -1,0 +1,71 @@
+name: Ошибка / Bug
+description: Цифры не сходятся, панель не открывается, установка падает — сообщите, что произошло.
+title: '[bug]: '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо, что нашли время. Чем точнее шаги, тем быстрее починим.
+        **Не прикладывайте API-ключи, токены доступа и текст личных переписок** — для расчётов достаточно цифр.
+  - type: textarea
+    id: what
+    attributes:
+      label: Что произошло
+      description: Что вы увидели и что ожидали вместо этого.
+      placeholder: В таблице «Расходы» сумма по сессии меньше, чем в квитанции под композером.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как повторить
+      placeholder: |
+        1. Открыть «Расходы и аналитика»
+        2. Переключить валюту на $
+        3. Развернуть строку «default-workspace»
+    validations:
+      required: true
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Версия плагина
+      description: Видна в Настройках плагина или в package.json.
+      placeholder: 0.9.0
+    validations:
+      required: true
+  - type: input
+    id: dsh-version
+    attributes:
+      label: Версия DeepSeek Harness
+      placeholder: 0.2.x
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Где именно
+      options:
+        - Таблица расходов
+        - Статистика
+        - Аккаунты и подписки
+        - Настройки, лимиты, бюджеты
+        - Квитанция в композере
+        - Установка / запуск
+        - Другое
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: ОС и клиент
+      placeholder: Windows 11, DSH Desktop 0.2.x
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Дополнительно
+      description: Скриншоты (можно перетащить), фрагмент предупреждения, валюта и тариф, если речь о деньгах.
+    validations:
+      required: false

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Вопрос по цифрам и приватный отчёт
+    url: mailto:maratizna@gmail.com
+    about: Если нужно приложить скриншот со своими сессиями или ключами — пишите на почту, не в issue.
+  - name: Как читать стоимость
+    url: https://github.com/OWNER/dsh-expenses#честные-ограничения
+    about: Цифры в плагине — оценка по прайсу, а не счёт провайдера.

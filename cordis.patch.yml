@@ -1,0 +1,4 @@
+# dsh bundle patch: inserts the expenses page into a profile's layer stack.
+- insert:
+    - id: dsh-expenses
+      name: 'dsh-expenses-analytics'
