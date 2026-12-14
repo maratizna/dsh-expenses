@@ -1,0 +1,16 @@
+# Changelog
+
+## 1.0.0
+
+First stable release. Requires DSH `^0.3.0-rc.1` (`engines.dsh`), checked on `0.3.0-rc.1`:
+
+- the host half answers on `/dsh-expenses/api/v1/usage`, `/stats` and `/settings` against the 0.3.0 session store;
+- the client half registers through `ctx.slots.inject` / `ctx.slots.register` with a factory id equal to the package name, as 0.3.0 expects.
+
+Content of 0.9.0, unchanged:
+
+- Sessions table: cost, input/output tokens, requests and tool calls per session, including chats without subagents; subagents roll up into the parent row when collapsed. Session folders are shown and sortable.
+- Statistics tab: per-model breakdown, 365-day heat grid, day/week/month history, average/max/min request cost.
+- Accounts tab: subscription purchase rate with a wallet model, per-model subscription allowances (`×N` badges), top-up rates, currency switch ₽ / $ / ¥.
+- Composer receipt with the running cost of the chat.
+- Economy mode: budget warnings, cache-hygiene warnings, request journal in `~/.dsh/storages/dsh-expenses/requests.log`, provider-config patch and prompt generators.

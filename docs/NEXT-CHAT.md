@@ -2,7 +2,7 @@
 
 ## Контекст в десять строк
 
-- Плагин: `C:\Users\Kimov\Documents\deepseek-harness\default-workspace\dsh-expenses`, npm-имя `dsh-expenses-analytics`, ставится в профиль `desktop` из этой папки, версия 0.9.0.
+- Плагин: `C:\Users\Kimov\Documents\deepseek-harness\default-workspace\dsh-expenses`, npm-имя `dsh-expenses-analytics`, ставится в профиль `desktop` из этой папки, версия 1.0.0, `engines.dsh` = `^0.3.0-rc.1`.
 - Хост `lib/index.js` (4 535 строк): маршруты `/dsh-expenses/api/v1/*`, кеш сводок, расчёт стоимости, журнал. Клиент `lib/client.js` (4 782): React через `require('react')`, три вкладки «Расходы / Статистика / Настройки».
 - Проверка кода: `node --check lib/index.js lib/client.js lib/accounts.js lib/economy.js`.
 - Перезагрузка хоста: `plugin_manager` → `set_bundle` с `dsh-expenses-analytics` (rowId остался `dsh-expenses`), выключить и включить; клиент — обновление страницы.
@@ -17,7 +17,7 @@
 
 - [x] Зафиксировано npm-имя: `dsh-expenses-analytics`. `dsh-expenses` на npm занято чужим пакетом (`0.0.1`, «Expense claims — name reserved»).
 - [x] Зафиксирован GitHub-владелец: `maratizna` — репозиторий `https://github.com/maratizna/dsh-expenses`.
-- [ ] Решить язык витрины: описание `en` + `zh`, README — английский сверху, русский блок ниже (сейчас наоборот).
+- [x] Язык витрины: описание `en` + `zh` в заявке каталога, README — английский сверху, русский блок ниже.
 
 ## Этап 1. Гигиена перед публикацией (P0)
 
@@ -25,10 +25,10 @@
 - [x] `package.json`: снят `private`, добавлены `license: MIT`, `author`, `keywords`, описание на английском.
 - [x] `README.md`, `LICENSE`.
 - [x] Вписаны `repository`, `homepage`, `bugs` в `package.json` (на `maratizna/dsh-expenses`).
-- [x] Пакет переименован: `package.json` → `dsh-expenses-analytics`, `cordis.patch.yml` → `name: 'dsh-expenses-analytics'` (id остался `dsh-expenses`), профиль `C:\Users\Kimov\.dsh\profiles\desktop\package.json` — ключ зависимости и запись в `bundles`, junction `node_modules\dsh-expenses-analytics` создан. Проверено в работающем приложении: после `set_bundle` off/on бандл импортировался и `GET /dsh-expenses/api/v1/usage` отдаёт 200 на 259 КБ; `npm pack` даёт `dsh-expenses-analytics-0.9.0.tgz`, 11 файлов, 122 КБ.
-- [ ] Иконка витрины: `assets/icon-180.png` (180×180 PNG из `icon.svg`) и поле `icon:` в заявке каталога.
-- [ ] Скриншоты в README — абсолютные raw-URL GitHub, а не `shots/...`; иначе на витрине битые превью. Готово когда: превью видно в GitHub и на странице каталога.
-- [ ] `CHANGELOG.md` с 0.9.0 и блок `engines` в `package.json` — только если реально проверено на той версии DSH.
+- [x] Пакет переименован: `package.json` → `dsh-expenses-analytics`, `cordis.patch.yml` → `name: 'dsh-expenses-analytics'` (id остался `dsh-expenses`), профиль `C:\Users\Kimov\.dsh\profiles\desktop\package.json` — ключ зависимости и запись в `bundles`, junction `node_modules\dsh-expenses-analytics` создан. Проверено в работающем приложении: после `set_bundle` off/on бандл импортировался и `GET /dsh-expenses/api/v1/usage` отдаёт 200 на 259 КБ; `npm pack` даёт `dsh-expenses-analytics-1.0.0.tgz`, 12 файлов, 120 КБ (с `CHANGELOG.md`).
+- [x] Иконка витрины: `assets/icon-180.png` (180×180 PNG, белый глиф на `#151a21` из `icon.svg`) и поле `icon:` в заявке каталога.
+- [x] Скриншоты в README — абсолютные raw-URL GitHub (`shots/folded-sessions.png`, `shots/stats.png`, `shots/settings.png`), провисающих ссылок нет.
+- [x] `CHANGELOG.md` (1.0.0 + состав 0.9.0) и блок `engines` в `package.json` — проверено на реально запущенном DSH 0.3.0-rc.1.
 
 ## Этап 2. Долги, которые видит ревьюер (P1)
 

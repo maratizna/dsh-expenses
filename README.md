@@ -36,6 +36,8 @@ dsh plugin --profile desktop add /path/to/dsh-expenses
 ```
 
 The package declares `dsh.bundle` (`cordis.patch.yml`) and adds one sidebar entry.
+It declares `"engines": { "dsh": "^0.3.0-rc.1" }`: it is checked on DSH 0.3.0-rc.1 and is
+refused below that version instead of failing at runtime.
 
 ## Privacy
 

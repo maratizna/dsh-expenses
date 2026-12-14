@@ -19,7 +19,7 @@
   "homepage": "https://awesome-dsh-plugin.com/p/maratizna/dsh-expenses/",
   "repository": { "url": "https://github.com/maratizna/dsh-expenses" },
   "metadata": { "category": "usage", "keywords": [], "labels": [], "sortKeys": {} },
-  "versions": [{ "version": "0.9.0", "publishTimestamp": 1794238659, "source": { "type": "npm" }, "engines": {} }]
+  "versions": [{ "version": "1.0.0", "publishTimestamp": 1794238659, "source": { "type": "npm" }, "engines": { "dsh": "^0.3.0-rc.1" } }]
 }
 ```
 
@@ -37,7 +37,7 @@
 
 `dsh-expenses` на npm занят чужим пакетом (`0.0.1`, maintainer `dushaobindoudou`, «Expense claims — name reserved»). Свободны и проверены: `dsh-expenses-analytics`, `dsh-spend-analytics`, `dsh-usage-expenses`, `dsh-cost-analytics`.
 
-Решение принято: **`dsh-expenses-analytics`**, репозиторий — `https://github.com/maratizna/dsh-expenses`. Имя уже прописано в `package.json`, `cordis.patch.yml` (`name`), профиле `desktop` и локальной папке `node_modules`, бандл виден в `plugin_manager` как `dsh-expenses-analytics` (версия 0.9.0). Внутренний id плагина (`dsh-expenses`, пункт меню, подпись в `cordis.patch.yml`, папка данных `~/.dsh/storages/dsh-expenses/`) не менялся: npm-имя и id плагина живут отдельно.
+Решение принято: **`dsh-expenses-analytics`**, репозиторий — `https://github.com/maratizna/dsh-expenses`. Имя уже прописано в `package.json`, `cordis.patch.yml` (`name`), профиле `desktop` и локальной папке `node_modules`, бандл виден в `plugin_manager` как `dsh-expenses-analytics` (версия 1.0.0). Внутренний id плагина (`dsh-expenses`, пункт меню, подпись в `cordis.patch.yml`, папка данных `~/.dsh/storages/dsh-expenses/`) не менялся: npm-имя и id плагина живут отдельно.
 
 ## Поля package.json перед публикацией
 
@@ -51,7 +51,7 @@
 }
 ```
 
-Если захотите ограничить снизу версию рантайма — `"engines": { "dsh": ">=0.2.1" }`; без проверки соответствия лучше не ставить.
+`engines.dsh` стоит `^0.3.0-rc.1`: нижняя граница — точная проверенная версия с пререлизным суффиксом, иначе SemVer отклонит сам 0.3.0-rc.1. Диапазон принимает 0.3.0-rc.x и 0.3.x, но не 0.4.0; на 0.2.x плагин откажется ставиться вместо падения в рантайме.
 
 ## Шаги публикации
 
@@ -64,7 +64,7 @@ npm login
 npm publish --access public
 
 # 3. проверить установку в отдельном профиле, с точной версией
-dsh plugin --profile web add dsh-expenses-analytics@0.9.0
+dsh plugin --profile web add dsh-expenses-analytics@1.0.0
 ```
 
 Важно: `dsh plugin add` **не устанавливает версию, опубликованную менее 24 часов назад** — pnpm молча берёт последнюю «состарившуюся». Поэтому при проверке свежего релиза версию указывают явно. Демо-профиль лучше держать отдельным (`--profile`), чтобы не ломать рабочий.
@@ -123,4 +123,3 @@ description:
 - PR в каталог: https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/22118 — один файл `data/plugins/maratizna__dsh-expenses.yml` (+7 строк), CI идёт.
 - npm: имя `dsh-expenses-analytics` свободно (registry отдаёт 404), но вход не выполнен — токена нет ни в одном npmrc. Нужен `npm login`, после него `npm publish --access public` из папки плагина.
 - Репозиторий создан 10.12.2026, а CI каталога проверяет возраст (не меньше суток): PR может покраснеть по этому пункту — перезапуск проверки после 11.12.2026.
-
