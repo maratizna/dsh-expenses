@@ -107,7 +107,7 @@ description:
 
 ## Что считать «опубликовано»
 
-- [ ] `npm view <pkg> version` отдаёт 0.9.x и `npm view <pkg> dist.tarball` — рабочий архив.
+- [ ] `npm view <pkg> version` отдаёт 1.0.x и `npm view <pkg> dist.tarball` — рабочий архив.
 - [ ] В чистом профиле `dsh plugin add <pkg>@<ver>` ставится без предупреждений, после перезапуска в левом меню появляется «Расходы и аналитика».
 - [ ] PR в `awesome-dsh-plugin` зелёный и смержен.
 - [ ] В Discover (`plugin_market` / dshmarket) поиск по имени находит карточку с иконкой, описанием и версией.
@@ -117,9 +117,16 @@ description:
 ## Статус на 10.12.2026
 
 - Репозиторий создан и запушен: https://github.com/maratizna/dsh-expenses — public, ветка `main`, описание про стоимость/токены/инструменты. Топики: `analytics`, `cost-tracking`, `deepseek-harness`, `dsh`, `dsh-plugin`, `llm-usage`.
-- Коммиты: `c1b079b` — версия 0.9.0; `007bf07` — README английским первым, иконка, чистка `shots/`.
+- Коммиты: `c1b079b` — версия 0.9.0; `007bf07` — README английским первым, иконка, чистка `shots/`; `484d7ac` — версия 1.0.0, `engines.dsh`, `CHANGELOG.md`.
 - README: английский сверху, блок «По-русски» ниже; картинки — raw-URL (`shots/folded-sessions.png`, `stats.png`, `settings.png`), все три отдают 200.
 - Иконка: `assets/icon-180.png` — 180×180, плитка `#151a21`, белая иконка; растровая, лежит на GitHub, прописана в `docs/maratizna__dsh-expenses.yml`.
 - PR в каталог: https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/22118 — один файл `data/plugins/maratizna__dsh-expenses.yml` (+7 строк), CI идёт.
 - npm: имя `dsh-expenses-analytics` свободно (registry отдаёт 404), но вход не выполнен — токена нет ни в одном npmrc. Нужен `npm login`, после него `npm publish --access public` из папки плагина.
 - Репозиторий создан 10.12.2026, а CI каталога проверяет возраст (не меньше суток): PR может покраснеть по этому пункту — перезапуск проверки после 11.12.2026.
+
+## Статус на 14.12.2026
+
+- Версия 1.0.0: `engines.dsh` = `^0.3.0-rc.1`, `CHANGELOG.md`, `README.md` с требованием к DSH. `npm pack --dry-run` → `dsh-expenses-analytics-1.0.0.tgz`, 12 файлов, 120 КБ.
+- Проверено на работающем DSH **0.3.0-rc.1**: `/dsh-expenses/api/v1/usage` 200 (355 КБ, есть `timings`), `/stats` 200 (360 КБ, есть `heat`), страница отдаёт `dsh-expenses-analytics/client.js`; механизм `ctx.slots.inject`/`register` в 0.3.0 не менялся (`references/ui-plugin.md`), id клиентской фабрики = имя пакета.
+- `plugin_manager` после смены версии просит перезапуск с причиной `package-moved` (пакет переименовывали) — это ожидаемо, состояние `enabled: true`.
+- npm по-прежнему не подключён: ни одного `_authToken` в npmrc, вход через веб-логин не завершён. Публикация — единственное, что осталось.
