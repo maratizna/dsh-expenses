@@ -1,6 +1,6 @@
 {
   "name": "dsh-expenses-analytics",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "description": "Cost, token and tool-call analytics for every DeepSeek Harness session: per-folder and per-session breakdown, subagent roll-up, multi-currency pricing and a local request journal.",
   "main": "lib/index.js",

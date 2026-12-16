@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Statistics tab folds: «В целом», the heat grid, accounts, models, sessions and history each have a caret; account cards (OpenCodeGo, DeepSeek, ApiMira…) start folded and open on click; the choice is remembered between visits.
+- Models table gets a header row and an «Ср. запрос» column — the average cost of one request on that model. A session picked there opens its history even when the history block was folded.
+- Request history everywhere (all sessions, a session's timeline, the journal tail) is ordered newest first.
+
 ## 1.0.0
 
 First stable release. Requires DSH `^0.3.0-rc.1` (`engines.dsh`), checked on `0.3.0-rc.1`:
