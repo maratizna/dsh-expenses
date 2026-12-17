@@ -12,7 +12,7 @@ Installs from npm as `dsh-expenses-analytics`; inside DSH the plugin keeps the i
 
 **Statistics** — average, maximum and minimum request cost, a 365-day heat map, models with their spend share, day/week/month breakdowns. Clicking a bar filters history to that interval; the peak bar additionally shows its amount.
 
-**Accounts** — wallets and subscriptions: top-ups, price per million tokens, monthly per-model quota. For a subscription it computes «how much you paid and how many tokens that buys at list price», so the table shows the real cost next to the list price.
+**Accounts** — wallets and subscriptions: top-ups, price per million tokens, monthly per-model quota. For a subscription it computes «how much you paid and how many tokens that buys at list price», so the table shows the real cost next to the list price. Every account card folds by its caret. Under the cards the OpenCode Go block shows the vendor's live 5-hour, weekly and monthly limits and their reset times, the month curve with its forecast and the monthly limit line, the average daily pace and a small balance tile.
 
 **Settings** — currencies ₽ / $ / ¥ (the CBR rate is pulled automatically), a pinned purchase rate, per-model tariffs with peak and night windows, budgets and warnings, the request journal.
 
@@ -43,7 +43,7 @@ refused below that version instead of failing at runtime.
 
 - Reads DSH session logs and the plugin's own files in `~/.dsh/storages/dsh-expenses/`.
 - Writes only there: tariffs, summary cache, settings, `requests.log`, `PROMPT.md`.
-- Network is used for reference data only: the CBR rate, the DeepSeek price page, the `models.dev` catalog, Apimira tariffs. No conversation content is ever sent.
+- Network is used for reference data only: the CBR rate, the DeepSeek price page, the `models.dev` catalog, Apimira tariffs and the OpenCode Go usage endpoint (with the profile's existing `OPENCODE_GO_API_KEY`). No conversation content is ever sent.
 - No model calls, no token spend, no telemetry.
 
 ## Honest limits

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+- Accounts sub-tab: every account card (OpenCode Go, DeepSeek, ApiMira…) folds by its caret, cards start folded, and the choice is remembered.
+- OpenCode Go limits block under the accounts: month usage with a forecast curve and the monthly limit line, average daily pace, 5-hour / weekly / monthly limit tiles with reset times, and a separate small balance tile.
+- Limits come live from OpenCode Go while the plugin reads the existing `OPENCODE_GO_API_KEY`; the month curve is built from this plugin's own per-model daily usage and ends on the vendor's figure.
+
 ## 1.1.0
 
 - Statistics tab folds: «В целом», the heat grid, accounts, models, sessions and history each have a caret; account cards (OpenCodeGo, DeepSeek, ApiMira…) start folded and open on click; the choice is remembered between visits.
